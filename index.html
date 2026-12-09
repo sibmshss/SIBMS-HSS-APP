@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102c68">
+  <meta name="application-name" content="SIBMS HSS">
+  <meta name="apple-mobile-web-app-title" content="SIBMS HSS">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="description" content="SIBMS HSS Staff Leave Management System">
+  <title>SIBMS HSS</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="32x32" href="./icons/favicon-32.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <style>
+    *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#102c68;font-family:Arial,sans-serif;overflow:hidden}
+    #app{height:100%;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+    #loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;background:#102c68;color:#fff;z-index:1;text-align:center;padding:24px}
+    #loading img{width:112px;height:112px;border-radius:24px;object-fit:cover;box-shadow:0 5px 24px #0006}
+    #loading strong{font-size:22px;letter-spacing:.4px}#loading span{font-size:13px;opacity:.85}
+    iframe{display:block;border:0;width:100%;height:100%;flex:1;background:#fff}
+  </style>
+</head>
+<body>
+  <main id="app">
+    <div id="loading"><img src="./icons/icon-192.png" alt="SIBMS HSS"><strong>SIBMS HSS</strong><span>Staff Leave Management System</span></div>
+    <iframe id="system" title="SIBMS HSS Staff Leave Management System" src="https://script.google.com/macros/s/AKfycbzEkeSH2i4Oi-h9L3ollGwiJ9aeiH8j-yMLPJC-2gp5kRL8RTH4XMhEx95MczD7-idc/exec" allow="clipboard-read; clipboard-write"></iframe>
+  </main>
+  <script>
+    const frame=document.getElementById('system');
+    frame.addEventListener('load',()=>{document.getElementById('loading').style.display='none';});
+    if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(err=>console.error('Service worker registration failed',err)));}
+  </script>
+</body>
+</html>
